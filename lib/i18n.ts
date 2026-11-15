@@ -17,9 +17,12 @@ export function pathFor(lang: Lang, slug?: Slug): string {
 export const contactEmail = "contactfreebus@gmail.com";
 
 // The Android app is in closed testing: joining this Google Group adds a
-// Google account to the testers list in Play Console.
+// Google account to the testers list in Play Console. Google Groups only
+// shows "Join group" to signed-in visitors (signed out, it says "You don't
+// have permission"), so the link goes through Google's account chooser first,
+// which also lets people pick the account they use on Google Play.
 export const testersGroup = "freebus-testers@googlegroups.com";
-export const testersGroupUrl = "https://groups.google.com/g/freebus-testers";
+export const testersGroupUrl = `https://accounts.google.com/AccountChooser?continue=${encodeURIComponent("https://groups.google.com/g/freebus-testers")}`;
 export const androidOptIn = "https://play.google.com/apps/testing/il.co.freebus";
 export const androidListing = "https://play.google.com/store/apps/details?id=il.co.freebus";
 
@@ -42,7 +45,7 @@ const en = {
   android_eyebrow: "Android beta",
   android_sub: "FreeBus for Android is currently in beta. Before you can install it from Google Play, you’ll need to join our testers group and sign up for the beta. Here’s how:",
   android_1t: "Join the testers group",
-  android_1d: "Open the group and join using the Google account you use for Google Play on your phone.",
+  android_1d: "Sign in with the Google account you use for Google Play on your phone. On the group page, tap the “Join group” button at the top, next to the group name. You can ignore the “You don’t have permission” message below it.",
   android_1cta: "Join the group",
   android_2t: "Join the beta",
   android_2d: "Open the beta signup page on Google Play with the same Google account, then confirm you’d like to join.",
@@ -147,7 +150,7 @@ const he: Dict = {
   android_eyebrow: "גרסת ניסיון",
   android_sub: "פריבוס לאנדרואיד זמינה כרגע בגרסת ניסיון. כדי להתקין אותה דרך Google Play, צריך קודם להצטרף לקבוצת הבודקים ולהירשם לגרסת הניסיון. כך עושים את זה:",
   android_1t: "מצטרפים לקבוצת הבודקים",
-  android_1d: "פתחו את הקבוצה והצטרפו עם חשבון הגוגל שבו אתם משתמשים ב-Google Play בטלפון.",
+  android_1d: "התחברו עם חשבון הגוגל שבו אתם משתמשים ב-Google Play בטלפון. בעמוד הקבוצה, לחצו על הכפתור ”הצטרפות לקבוצה“ שלמעלה, ליד שם הקבוצה. אפשר להתעלם מההודעה ”אין לך הרשאת גישה לתוכן הזה“ שמתחתיו.",
   android_1cta: "להצטרפות לקבוצה",
   android_2t: "מצטרפים לגרסת הניסיון",
   android_2d: "פתחו את עמוד ההצטרפות ב-Google Play עם אותו חשבון גוגל, ואשרו את ההצטרפות.",
