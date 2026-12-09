@@ -156,7 +156,14 @@ export function LandingPage({ lang }: { lang: Lang }) {
                   <p className="eyebrow">{t[`${key}_phase`]}</p>
                   <h3>{t[`${key}_t`]}</h3>
                   <p className="peek-text">{t[`${key}_d`]}</p>
-                  <Checklist items={[t[`${key}_p1`], t[`${key}_p2`], t[`${key}_p3`]]} />
+                  <Checklist
+                    items={[
+                      t[`${key}_p1`],
+                      t[`${key}_p2`],
+                      t[`${key}_p3`],
+                      ...(key === "yours" ? [t.yours_p4] : []),
+                    ]}
+                  />
                   <div className="peek-phone">
                     <IPhone screens={[shot(name, lang, t)]} />
                   </div>
